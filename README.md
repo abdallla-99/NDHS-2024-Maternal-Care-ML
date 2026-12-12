@@ -6,14 +6,13 @@ This repository contains the Python scripts, Jupyter notebook, and aggregate sup
 
 The following files are available in the root directory:
 
-- `main_analysis.ipynb`: Corrected Jupyter notebook for the analysis.
-- `model_comparison.py`: Comparison of eight machine-learning algorithms.
-- `maternal_pnc_reconstruction.py`: Construction and audit of the maternal postnatal-care outcome.
-- `feature_importance_shap.py`: Feature-importance and SHAP analysis.
-- `model_comparison_summary.csv`: Aggregate model-comparison results.
-- `shap_importance_summary.csv`: Aggregate SHAP importance results.
-- `weighted_permutation_importance.csv`: Weighted permutation-importance results.
-- `requirements.txt`: Python package dependencies.
+- `model_comparison.py`: Final comparison of eight machine-learning algorithms across five PSU-grouped holdout splits (Table 2, Fig 5, `model_comparison_summary.csv`).
+- `feature_importance_shap.py`: Final weighted permutation importance and SHAP analysis for the selected models (Fig 7, `shap_importance_summary.csv`, `weighted_permutation_importance.csv`).
+- `maternal_pnc_reconstruction.py`: Construction and audit of the maternal postnatal-care outcome (M62/M66). It is a helper that is run inside the notebook session.
+- `check_before_resubmission.py`: Frequency checks of the employment (v731) and media-exposure (v157-v159) codes and of the excluded records by child's age.
+- `main_analysis.ipynb`: Development notebook. It records the full history of the analysis, including earlier specifications (for example SMOTE, mother-grouped splits, and earlier model selections) that were superseded. The final analysis is in the last cells of the notebook and in the scripts above; where they differ from earlier cells, the scripts are authoritative.
+- `model_comparison_summary.csv`, `shap_importance_summary.csv`, `weighted_permutation_importance.csv`: Aggregate, non-disclosive results.
+- `requirements.txt`: Python package dependencies, with the versions reported in the manuscript.
 - `.gitignore`: Files excluded from version control.
 
 ## Study outcomes
@@ -51,12 +50,12 @@ https://dhsprogram.com/
 
 ## Running the analysis
 
-1. Obtain authorized access to the relevant 2024 NDHS recode data.
-2. Install the Python dependencies listed in `requirements.txt`.
-3. Review the notebook and scripts for the expected input filename and local data path.
-4. Run the analysis using Jupyter Notebook or Google Colab.
+1. Obtain authorized access to the 2024 NDHS Children's Recode (`NGKR8BFL.dta`) from The DHS Program.
+2. Install the dependencies: `pip install -r requirements.txt`.
+3. Place `NGKR8BFL.dta` in the repository folder.
+4. Run `python model_comparison.py`, then `python feature_importance_shap.py`.
 
-The scripts may require adjustment of local file paths before execution.
+The notebook was developed in Google Colab and uses Colab paths (`/content/...`); adjust these before running it elsewhere.
 
 ## Code availability
 
@@ -70,6 +69,6 @@ The code in this repository is licensed under the Apache License 2.0. Third-part
 
 Please cite the archived software release when using this code.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24247128.svg)](https://doi.org/10.5281/zenodo.24247128)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24247127.svg)](https://doi.org/10.5281/zenodo.24247127)
 
-https://doi.org/10.5281/zenodo.24247128
+https://doi.org/10.5281/zenodo.24247127
