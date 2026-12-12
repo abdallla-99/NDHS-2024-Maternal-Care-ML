@@ -1,11 +1,17 @@
-numpy
-pandas
-scikit-learn
+# Versions stated in the manuscript (Methods, Data preprocessing)
+pandas==2.2.3
+numpy==2.4.6
+scikit-learn==1.6.1
+xgboost==3.4.1
+lightgbm==4.6.0
+shap==0.54.1
+
+# Other packages used by the scripts and notebook
 matplotlib
 seaborn
-shap
-xgboost
-lightgbm
 scipy
 joblib
 pyreadstat
+geopandas          # Fig 3 map (notebook)
+imbalanced-learn   # early SMOTE cells in the development notebook only
+rpy2               # survey-weighted prevalence cells in the notebook (also needs R with the 'survey' package)

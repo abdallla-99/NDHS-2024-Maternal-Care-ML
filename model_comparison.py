@@ -48,14 +48,16 @@ d["wealth_cat"] = np.where(raw["v190"] <= 2,0,np.where(raw["v190"] == 3,1,np.whe
 d["currently_in_union"] = np.where(raw["v501"].isin([1,2]),1,np.where(raw["v501"].isin([0,3,4,5]),0,np.nan))
 d["using_contraception"] = np.where(raw["v313"].isin([1,2,3]),1,np.where(raw["v313"].eq(0),0,np.nan))
 media = ["v157","v158","v159"]
-d["media_exposure"] = np.where(raw[media].gt(0).any(axis=1),1,np.where(raw[media].eq(0).all(axis=1),0,np.nan))
+# v157-v159: 0 = not at all; 1-3 = some exposure; 9 = missing (not counted as exposure)
+d["media_exposure"] = np.where(raw[media].isin([1,2,3]).any(axis=1),1,np.where(raw[media].eq(0).all(axis=1),0,np.nan))
 water_yes = [11,12,13,14,21,31,41,51,61,62,71,72]
 water_no = [32,42,43]
 d["improved_water"] = np.where(raw["v113"].isin(water_yes),1,np.where(raw["v113"].isin(water_no),0,np.nan))
 san_yes = [11,12,13,21,22,41]
 san_no = [14,23,31,42,43]
 d["improved_sanitation"] = np.where(raw["v116"].isin(san_yes),1,np.where(raw["v116"].isin(san_no),0,np.nan))
-d["mother_employed"] = np.where(raw["v731"].ge(1),1,np.where(raw["v731"].eq(0),0,np.nan))
+# v731: 0 = not working; 1-3 = worked in past year, currently working, or on leave; 8/9 = missing
+d["mother_employed"] = np.where(raw["v731"].isin([1,2,3]),1,np.where(raw["v731"].eq(0),0,np.nan))
 clean = [1,2,3,4,5,6]
 polluting = [7,8,9,10,11,12,13,14,15,16,17]
 d["clean_fuel"] = np.where(raw["v161"].isin(clean),1,np.where(raw["v161"].isin(polluting),0,np.nan))
